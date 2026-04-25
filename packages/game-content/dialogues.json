@@ -1,0 +1,14 @@
+{
+  "witness": [
+    "I clearly saw someone with {hair} hair.",
+    "The suspect wore a {shirt} shirt."
+  ],
+  "confused": [
+    "Could've been a {shirt} shirt. Hard to tell.",
+    "They looked {height}, or maybe average height."
+  ],
+  "misleader": [
+    "You're wasting time. Look near {location}.",
+    "Nah, the person had {pants} pants, I'm sure of it."
+  ]
+}

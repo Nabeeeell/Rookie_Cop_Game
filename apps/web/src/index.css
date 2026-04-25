@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .glass-card {
+    @apply border border-white/5 bg-[#030407]/80 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_0_0_1px_rgba(255,255,255,0.05)];
+  }
+  
+  .terminal-monitor {
+    @apply relative rounded-3xl border-[12px] border-[#0a0c10] bg-black shadow-[inset_0_0_100px_rgba(0,0,0,0.9),0_20px_60px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.05)];
+    box-shadow: 
+      inset 0 0 20px rgba(0,0,0,1),
+      inset 0 0 60px rgba(0,0,0,0.8),
+      0 30px 60px rgba(0,0,0,0.9),
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 0 0 2px rgba(0,0,0,1);
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(45deg, #f0b34d, transparent, #d64747);
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+  }
+
+  .glow-border:hover::after {
+    opacity: 0.6;
+  }
+
+  .btn {
+    @apply rounded border border-slate-700 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 backdrop-blur-sm transition-all hover:border-[#f0b34d] hover:text-white hover:shadow-[0_0_15px_rgba(240,179,77,0.3)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-accent {
+    @apply border-[#f0b34d]/50 text-[#f0b34d] hover:bg-[#f0b34d]/10;
+  }
+
+  .btn-danger {
+    @apply border-red-500/50 text-red-400 hover:bg-red-500/10;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #07090e;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.game-frame {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.game-frame::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.game-frame::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%);
+  z-index: 51;
+  pointer-events: none;
+}
+
+.game-frame canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  5% { opacity: 0.85; }
+  10% { opacity: 0.95; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.animate-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes rainDrop {
+  0% { transform: translateY(-100vh); opacity: 0; }
+  10% { opacity: 0.3; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.rain-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(240,179,77,0.4));
+  animation: rainDrop linear infinite;
+}
